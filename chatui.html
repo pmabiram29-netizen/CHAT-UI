@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chat UI</title>
+<style>
+body{font-family:sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;background:#f4f4f4;margin:0;}
+.chat{width:350px;height:500px;background:#fff;border-radius:10px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 4px 10px rgba(0,0,0,0.2);}
+.header{background:#007bff;color:#fff;padding:15px;text-align:center;}
+.body{flex:1;padding:10px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;}
+.footer{display:flex;padding:10px;border-top:1px solid #ddd;}
+.footer input{flex:1;padding:8px;border-radius:5px;border:1px solid #ccc;}
+.footer button{margin-left:5px;padding:8px 12px;border:none;border-radius:5px;background:#007bff;color:#fff;cursor:pointer;}
+.msg{padding:8px 12px;border-radius:20px;max-width:70%;word-wrap:break-word;}
+.user{background:#007bff;color:#fff;align-self:flex-end;}
+.bot{background:#f1f1f1;color:#000;align-self:flex-start;}
+</style>
+</head>
+<body>
+<div class="chat">
+    <div class="header">Chat</div>
+    <div class="body" id="chatBody"></div>
+    <div class="footer">
+        <input id="msgInput" placeholder="Type..." onkeydown="if(event.key==='Enter')sendMsg()">
+        <button onclick="sendMsg()">Send</button>
+    </div>
+</div>
+<script>
+function sendMsg(){
+    let input=document.getElementById('msgInput');
+    let val=input.value.trim(); if(!val) return;
+    addMsg(val,'user'); input.value='';
+    setTimeout(()=>addMsg('Bot: '+val,'bot'),400);
+}
+function addMsg(text,cls){
+    let div=document.createElement('div'); div.className='msg '+cls; div.textContent=text;
+    let body=document.getElementById('chatBody'); body.appendChild(div); body.scrollTop=body.scrollHeight;
+}
+</script>
+</body>
+</html>
